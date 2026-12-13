@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — AppDev Tracker</title>
+  <style>
+    body { font-family: Georgia, serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #222; }
+    h1,h2 { font-family: system-ui, sans-serif; }
+    a { color: #334470; }
+  </style>
+</head>
+<body>
+  <div id="content"></div>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    fetch('./privacy-policy.md').then(r => r.text()).then(t => {
+      document.getElementById('content').innerHTML = marked.parse(t);
+    });
+  </script>
+</body>
+</html>
